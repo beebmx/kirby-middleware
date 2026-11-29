@@ -2,8 +2,14 @@
 
 All notable changes to `Kirby Middleware` will be documented in this file.
 
+## 2.0.1 - 2026-11-28
+
+- Restore the `version` field in `composer.json`, so Kirby can show the plugin version when it's installed without Composer
+- Remove the unused `spatie/ray` dev dependency
+
 ## 2.0.0 - 2026-11-28
 
+- **Note:** this release is missing the `version` field in `composer.json`; use 2.0.1
 - **Security:** Fix middleware responses (e.g. the `auth` and `guest` redirects) not stopping the request: protected pages were still rendered and sent with a `200` status
 - **Security:** Fix middleware exceptions (e.g. a CSRF token mismatch) being thrown only after the page controller ran, so forged requests were still processed
 - Run the middleware in the `route:after` hook, once per request, before the page controller and template; the `route:before` and `page.render:before` hooks are no longer used
@@ -24,7 +30,7 @@ All notable changes to `Kirby Middleware` will be documented in this file.
 - Fix wildcard paths (e.g. `webhooks/*`) never matching in CSRF `exceptions` and `Request::urlIs()`
 - Simplify CSRF header token detection and add tests for the `X-CSRF`, `X-CSRF-Token` and `X-XSRF-Token` headers
 - Document wildcard paths for CSRF `exceptions` and every accepted CSRF field and header in the README
-- Remove the `version` field from `composer.json` (Packagist reads versions from git tags) and validate `composer.json` in CI
+- Validate `composer.json` in CI
 - Fix a missing middleware group class causing a PHP error instead of a descriptive exception, and one invalid group preventing the remaining groups from registering
 
 ## 1.3.0 - 2025-08-20

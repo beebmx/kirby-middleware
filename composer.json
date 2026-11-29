@@ -3,6 +3,7 @@
 	"description": "Middleware provides a powerful mechanism for inspecting and filtering requests entering in your Kirby site.",
 	"license": "MIT",
 	"type": "kirby-plugin",
+	"version": "2.0.1",
     "keywords": [
         "security",
         "middleware",
@@ -29,8 +30,7 @@
 	},
 	"require-dev": {
 		"getkirby/cms": "^4.0 || ^5.0 || ^6.0",
-		"spatie/ray": "^1.48.1",
-		"laravel/pint": "^1.32.3",
+		"laravel/pint": "^1.0",
 		"pestphp/pest": "^5.0"
 	},
     "extra": {
