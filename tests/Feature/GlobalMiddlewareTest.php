@@ -1,7 +1,9 @@
 <?php
 
 use Beebmx\KirbyMiddleware\Middleware;
+use Beebmx\KirbyMiddleware\Middlewares\ConvertEmptyStringsToNull;
 use Beebmx\KirbyMiddleware\Middlewares\TrimStrings;
+use Beebmx\KirbyMiddleware\Middlewares\ValidatePostSize;
 use Beebmx\KirbyMiddleware\Request;
 use Tests\Fixtures\Middleware\SomeMiddleware;
 
@@ -33,7 +35,28 @@ it('can be added a closure to the web middleware group', function () {
     $globals = (new Middleware)->getGlobalMiddleware();
 
     expect(current($globals))
-        ->toContain(TrimStrings::class)
+        ->toBe(ValidatePostSize::class)
         ->and(end($globals))
         ->toBeInstanceOf(Closure::class);
+});
+
+it('includes the default global middleware in order', function () {
+    App();
+
+    expect((new Middleware)->getGlobalMiddleware())
+        ->toBe([
+            ValidatePostSize::class,
+            TrimStrings::class,
+            ConvertEmptyStringsToNull::class,
+        ]);
+});
+
+it('can remove a default global middleware', function () {
+    App();
+
+    expect((new Middleware)->remove(ConvertEmptyStringsToNull::class)->getGlobalMiddleware())
+        ->toBe([
+            ValidatePostSize::class,
+            TrimStrings::class,
+        ]);
 });

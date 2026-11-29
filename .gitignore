@@ -8,10 +8,6 @@
 .php-cs-fixer.cache
 .php_cs.cache
 
-# npm modules
-/node_modules
-package-lock.json
-
 # composer files
 /vendor
 composer.lock
@@ -21,8 +17,3 @@ phpunit.xml
 .phpunit.cache
 .phpunit.result.cache
 
-# Parcel cache folder
-.cache
-
-# kirbyup temp development entry
-/index.dev.mjs

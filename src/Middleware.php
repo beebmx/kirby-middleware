@@ -2,7 +2,13 @@
 
 namespace Beebmx\KirbyMiddleware;
 
+use Beebmx\KirbyMiddleware\MiddlewareGroups\AuthMiddlewareGroup;
+use Beebmx\KirbyMiddleware\MiddlewareGroups\GuestMiddlewareGroup;
 use Beebmx\KirbyMiddleware\MiddlewareGroups\MiddlewareGroup;
+use Beebmx\KirbyMiddleware\MiddlewareGroups\WebMiddlewareGroup;
+use Beebmx\KirbyMiddleware\Middlewares\ConvertEmptyStringsToNull;
+use Beebmx\KirbyMiddleware\Middlewares\TrimStrings;
+use Beebmx\KirbyMiddleware\Middlewares\ValidatePostSize;
 use Beebmx\Pipeline\Pipeline;
 use Closure;
 use Kirby\Cms\App as Kirby;
@@ -86,21 +92,21 @@ class Middleware
     protected function setMiddlewareGroups(): static
     {
         $defaults = [
-            \Beebmx\KirbyMiddleware\MiddlewareGroups\WebMiddlewareGroup::class,
-            \Beebmx\KirbyMiddleware\MiddlewareGroups\AuthMiddlewareGroup::class,
-            \Beebmx\KirbyMiddleware\MiddlewareGroups\GuestMiddlewareGroup::class,
+            WebMiddlewareGroup::class,
+            AuthMiddlewareGroup::class,
+            GuestMiddlewareGroup::class,
         ];
 
         $groups = $this->kirby->option('beebmx.middleware.groups', []);
 
         $middlewares = array_merge($defaults, $groups);
 
-        try {
-            foreach ($middlewares as $middleware) {
+        foreach ($middlewares as $middleware) {
+            try {
                 $this->addClassToGroup($middleware);
+            } catch (Exception $exception) {
+                //
             }
-        } catch (Exception $exception) {
-            //
         }
 
         return $this;
@@ -232,11 +238,11 @@ class Middleware
      */
     public function addClassToGroup(string $middleware): static
     {
-        try {
-            $middlewareGroup = new $middleware;
-        } catch (Exception $exception) {
+        if (! class_exists($middleware)) {
             throw new Exception("Class [$middleware] does not exist.");
         }
+
+        $middlewareGroup = new $middleware;
 
         if ($middlewareGroup instanceof MiddlewareGroup) {
             $this->group($middlewareGroup->name(), $middlewareGroup->group());
@@ -251,7 +257,9 @@ class Middleware
     public function getGlobalMiddleware(): array
     {
         $globals = [
-            \Beebmx\KirbyMiddleware\Middlewares\TrimStrings::class,
+            ValidatePostSize::class,
+            TrimStrings::class,
+            ConvertEmptyStringsToNull::class,
         ];
 
         $globals = array_merge($globals, $this->globals);

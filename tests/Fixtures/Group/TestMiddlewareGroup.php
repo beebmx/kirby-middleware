@@ -3,6 +3,8 @@
 namespace Tests\Fixtures\Group;
 
 use Beebmx\KirbyMiddleware\MiddlewareGroups\MiddlewareGroup;
+use Tests\Fixtures\Middleware\EmptyMiddleware;
+use Tests\Fixtures\Middleware\OtherMiddleware;
 
 class TestMiddlewareGroup extends MiddlewareGroup
 {
@@ -15,7 +17,7 @@ class TestMiddlewareGroup extends MiddlewareGroup
     ];
 
     public array $group = [
-        \Tests\Fixtures\Middleware\EmptyMiddleware::class,
-        \Tests\Fixtures\Middleware\OtherMiddleware::class,
+        EmptyMiddleware::class,
+        OtherMiddleware::class,
     ];
 }

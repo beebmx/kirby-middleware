@@ -3,6 +3,7 @@
 namespace Beebmx\KirbyMiddleware\MiddlewareGroups;
 
 use Beebmx\KirbyMiddleware\Concerns\MergeRoutes;
+use Beebmx\KirbyMiddleware\Middlewares\RedirectIfAuthenticated;
 
 class GuestMiddlewareGroup extends MiddlewareGroup
 {
@@ -11,7 +12,7 @@ class GuestMiddlewareGroup extends MiddlewareGroup
     protected static array $groupRoutes = [];
 
     public array $group = [
-        \Beebmx\KirbyMiddleware\Middlewares\RedirectIfAuthenticated::class,
+        RedirectIfAuthenticated::class,
     ];
 
     public static function setRoutes(array $routes = []): void

@@ -12,8 +12,9 @@
 */
 
 use Kirby\Cms\App as Kirby;
+use Tests\TestCase;
 
-pest()->uses(Tests\TestCase::class)->in('Feature');
+pest()->uses(TestCase::class)->in('Feature');
 
 /*
 |--------------------------------------------------------------------------
@@ -34,6 +35,7 @@ function App(
     array $roots = [],
     array $server = [],
     array $hooks = [],
+    array $controllers = [],
 ): Kirby {
     Kirby::$enableWhoops = false;
 
@@ -44,6 +46,7 @@ function App(
         'templates' => [
             'default' => fixtures('templates/default.php'),
         ],
+        'controllers' => $controllers,
         'site' => [
             'children' => $children,
         ],

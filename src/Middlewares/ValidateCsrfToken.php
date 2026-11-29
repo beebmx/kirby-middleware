@@ -69,15 +69,16 @@ class ValidateCsrfToken
 
     protected function guessTokenFromRequestHeader(Request $request): ?string
     {
-        return match (true) {
-            array_key_exists('x-csrf', $request->headers()), => 'x-csrf',
-            array_key_exists('X-Csrf', $request->headers()), => 'X-Csrf',
-            array_key_exists('X-CSRF-TOKEN', $request->headers()) => 'X-CSRF-TOKEN',
-            array_key_exists('X-Csrf-Token', $request->headers()) => 'X-Csrf-Token',
-            array_key_exists('X-XSRF-TOKEN', $request->headers()) => 'X-XSRF-TOKEN',
-            array_key_exists('X-Xsrf-Token', $request->headers()) => 'X-Xsrf-Token',
-            default => null,
-        };
+        // Kirby normalizes header names (e.g. `X-Csrf-Token`), so compare them case-insensitively
+        $headers = array_change_key_case($request->headers());
+
+        foreach (['x-csrf', 'x-csrf-token', 'x-xsrf-token'] as $header) {
+            if (array_key_exists($header, $headers)) {
+                return $header;
+            }
+        }
+
+        return null;
     }
 
     protected function inExceptArray(Request $request): bool
@@ -87,7 +88,9 @@ class ValidateCsrfToken
                 $except = trim($except, '/');
             }
 
-            return $request->urlIs($except);
+            if ($request->urlIs($except)) {
+                return true;
+            }
         }
 
         return false;

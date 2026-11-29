@@ -210,6 +210,33 @@ describe('class groups', function () {
         expect($this->middleware->hasMiddlewareGroup('empty'))
             ->toBeTrue();
     });
+
+    it('throws a descriptive error if the group class does not exist', function () {
+        $this->middleware->addClassToGroup('Tests\\Fixtures\\Group\\MissingMiddlewareGroup');
+    })->throws(Exception::class, 'Class [Tests\\Fixtures\\Group\\MissingMiddlewareGroup] does not exist.');
+
+    it('skips invalid configured groups and keeps registering the rest', function () {
+        App(options: [
+            'beebmx.middleware.groups' => [
+                'Tests\\Fixtures\\Group\\MissingMiddlewareGroup',
+                NotInstanceOfMiddlewareGroup::class,
+                EmptyMiddlewareGroup::class,
+            ],
+        ]);
+
+        try {
+            Middleware::destroy();
+            $middleware = new Middleware;
+
+            expect($middleware->hasMiddlewareGroup('web'))->toBeTrue()
+                ->and($middleware->hasMiddlewareGroup('auth'))->toBeTrue()
+                ->and($middleware->hasMiddlewareGroup('guest'))->toBeTrue()
+                ->and($middleware->hasMiddlewareGroup('empty'))->toBeTrue();
+        } finally {
+            // Restore a clean Kirby instance so the configured groups don't leak into other tests
+            App();
+        }
+    });
 });
 
 describe('routes', function () {

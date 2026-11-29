@@ -3,6 +3,7 @@
 namespace Beebmx\KirbyMiddleware\MiddlewareGroups;
 
 use Beebmx\KirbyMiddleware\Concerns\MergeRoutes;
+use Beebmx\KirbyMiddleware\Middlewares\Authenticate;
 
 class AuthMiddlewareGroup extends MiddlewareGroup
 {
@@ -11,7 +12,7 @@ class AuthMiddlewareGroup extends MiddlewareGroup
     protected static array $groupRoutes = [];
 
     public array $group = [
-        \Beebmx\KirbyMiddleware\Middlewares\Authenticate::class,
+        Authenticate::class,
     ];
 
     public static function setRoutes(array $routes = []): void

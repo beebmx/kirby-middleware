@@ -9,4 +9,5 @@ phpunit.xml.dist export-ignore
 
 # Others
 .editorconfig export-ignore
+pint.json export-ignore
 CHANGELOG-* export-ignore

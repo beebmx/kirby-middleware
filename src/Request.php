@@ -31,7 +31,9 @@ class Request extends KirbyRequest
     {
         $path = rawurldecode($this->path());
 
-        return $path === str_replace('\*', '.*', $str);
+        $pattern = str_replace('\*', '.*', preg_quote($str, '#'));
+
+        return preg_match('#^'.$pattern.'\z#u', $path) === 1;
     }
 
     public static function instance(array $options = []): Request

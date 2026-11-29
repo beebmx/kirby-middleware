@@ -128,3 +128,32 @@ describe('features', function () {
             ->toEqual('baz');
     });
 });
+
+describe('url matching', function () {
+    it('matches an exact path', function () {
+        expect(new Request(['url' => 'https://example.com/blog']))
+            ->urlIs('blog')->toBeTrue()
+            ->urlIs('blo')->toBeFalse()
+            ->urlIs('blog/post')->toBeFalse();
+    });
+
+    it('matches paths with wildcards', function (string $url) {
+        expect(new Request(['url' => $url]))
+            ->urlIs('api/*')->toBeTrue();
+    })->with([
+        'https://example.com/api/users',
+        'https://example.com/api/users/1/posts',
+    ]);
+
+    it('does not match paths outside the wildcard', function () {
+        expect(new Request(['url' => 'https://example.com/blog/api/users']))
+            ->urlIs('api/*')->toBeFalse();
+    });
+
+    it('treats regex characters in the pattern literally', function () {
+        expect(new Request(['url' => 'https://example.com/blogXpost']))
+            ->urlIs('blog.post')->toBeFalse()
+            ->and(new Request(['url' => 'https://example.com/blog.post']))
+            ->urlIs('blog.post')->toBeTrue();
+    });
+});
